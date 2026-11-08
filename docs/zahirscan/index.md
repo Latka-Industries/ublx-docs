@@ -40,5 +40,5 @@ zahirscan -i /path/to/file.log -o ./out
 Templates-only (default) vs full metadata: see [CLI](/zahirscan/cli).
 
 ::: tip Tetration `.tet` files
-Tensor store layout and the `.tet` format are documented on [tetration-docs](https://github.com/Latka-Industries/tetration-docs). ZahirScan extracts catalog, dataset, and column stats from `.tet` files for UBLX and standalone runs.
+Tensor store layout and the `.tet` format are documented on [tetration docs](https://docs.tetration.sh/format/). ZahirScan extracts catalog, dataset, and column stats from `.tet` files for UBLX and standalone runs.
 :::

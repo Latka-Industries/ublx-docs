@@ -87,6 +87,6 @@ Non-scalar entries may include a `global` block (whole-array stats) instead of p
 | `datasets` | `{ name, dtype, shape, chunk_shape, layout, common?, tensor3d?, query_error? }[]` |
 | `datasets_stats_skipped`, `parse_error` | Query/stat caps or parse errors |
 
-See [tetration-docs](https://github.com/Latka-Industries/tetration-docs) for the `.tet` on-disk layout.
+See [tetration docs](https://docs.tetration.sh/format/) for the `.tet` on-disk layout.
 
 Related: [Column statistics](/zahirscan/metadata/column-statistics), [Metadata overview](/zahirscan/metadata/).

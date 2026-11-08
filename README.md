@@ -38,4 +38,4 @@ Pushes to `main` deploy to GitHub Pages via `.github/workflows/deploy.yml`.
 | `/nefaxer/` | Nefaxer — indexing, snapshots |
 | `/guides/` | Cross-tool workflows |
 
-Related: [tetration-docs](https://github.com/Latka-Industries/tetration-docs) (`.tet` format — separate site).
+Related: [tetration docs](https://docs.tetration.sh/) (`.tet` format — separate site).

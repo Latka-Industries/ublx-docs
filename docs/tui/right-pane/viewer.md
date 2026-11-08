@@ -15,7 +15,7 @@ Available on [Snapshot](/tui/snapshot), [Lenses](/tui/lenses), and [Duplicates](
 | **PDF** | Page raster via `pdftoppm` or `mutool` |
 | **Video** | Mid-timeline frame via `ffmpeg` |
 | **Code** | Syntect highlighting |
-| **`.tet`** (tetration) | Catalog summary (`tet info --all -n 0` style) — works from path before enhance |
+| **`.tet`** ([tetration](https://docs.tetration.sh/format/)) | Catalog summary (`tet info --all -n 0` style) — works from path before enhance |
 | **Directories** | `tree` layout when configured |
 
 Footer shows **size** and **last modified** when available.

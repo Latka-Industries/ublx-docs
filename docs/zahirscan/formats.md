@@ -47,7 +47,7 @@ ZahirScan detects format from content and path, then runs the appropriate metada
 | Matrix Market | `.mtx` |
 | MATLAB | `.mat` |
 | Zarr | `.zarr` |
-| [Tetration](https://github.com/Latka-Industries/tetration) | `.tet` |
+| [Tetration](https://docs.tetration.sh/format/) | `.tet` |
 
 ## Python pickle
 
