@@ -87,6 +87,8 @@ See [Python pickle metadata](/zahirscan/metadata/pickle).
 | Dockerfile | `Dockerfile` |
 | Shell / script (shebang) | `.sh`, `.bash`, `.zsh`, `.py`, `.rb`, `.pl` |
 
+Code files record language and line facts, plus an optional compact structure sketch (`imports`, `functions`, `types`, `comments`). See [Code metadata](/zahirscan/metadata/code).
+
 ## Media
 
 | Format | Extensions |
