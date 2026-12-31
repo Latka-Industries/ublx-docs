@@ -69,6 +69,16 @@ See [Python pickle metadata](/zahirscan/metadata/pickle).
 
 See [Jupyter notebook metadata](/zahirscan/metadata/jupyter).
 
+## PEM certificates
+
+| Format | Extensions |
+|--------|------------|
+| PEM / certificates | `.pem`, `.crt`, `.cer` |
+
+`.pem`, `.crt`, and `.cer` are detected by extension. ZahirScan parses PEM as text and reports certificate inventory: subject, issuer, SANs, and expiry. DER `.cer` / `.crt` is parsed when the file is not UTF-8 PEM. There is **no** chain validation or signature check. Private-key blocks record the label and that a key is present; key bytes are not copied into templates or examples.
+
+See [PEM certificate metadata](/zahirscan/metadata/pem).
+
 ## Models
 
 | Format | Extensions |
