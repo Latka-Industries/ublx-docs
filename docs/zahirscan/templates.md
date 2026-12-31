@@ -131,4 +131,6 @@ Use **full** for debugging; use **templates-only** for production, UBLX enhance,
 
 `-r` / `--redact` replaces filesystem paths with `***/filename.ext` in output JSON.
 
+`-s` / `--redact-secrets` is opt-in. When set, likely secrets in template patterns, placeholder examples, and cheap metadata strings are replaced with `[REDACTED]`. Default templates-only JSON stays unchanged. `-r` and `-s` combine independently.
+
 Related: [Writing footprint](/zahirscan/writing-footprint), [Metadata extraction](/zahirscan/metadata/), [CLI](/zahirscan/cli).

@@ -38,7 +38,7 @@ Run `--full-snapshot` or tune enhance policies before export for complete Zahir 
 
 | Approach | Best for |
 |----------|----------|
-| **`zahirscan -i ...`** | One-off files, debugging `-f` / `-r`, custom output folder |
+| **`zahirscan -i ...`** | One-off files, debugging `-f` / `-r` / `-s`, custom output folder |
 | **UBLX enhance** | Project catalogs, policies, TUI previews, lens/export workflows |
 
 Start with [Path-only vs full enhance](/guides/path-only-vs-full-enhance) to choose a workflow.
