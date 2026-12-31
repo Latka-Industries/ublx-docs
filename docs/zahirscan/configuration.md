@@ -28,6 +28,8 @@ Pass `Some(&config)` for a custom `RuntimeConfig`; `RuntimeConfig::new()` matche
 | `ignore_patterns` | Skip basenames: exact (`.DS_Store`), suffix (`*.swp`), prefix (`prefix*`) |
 | `ignore_hidden_files = true` | Skip Unix hidden files (basename starts with `.`) |
 
+These rules apply to listed files and to files and directories found when `-i` is a directory. Ignored directories (for example hidden folders when `ignore_hidden_files` is true) are not walked.
+
 ## Adaptive batching
 
 Documented in depth in the upstream README **Configuration** section. Summary:

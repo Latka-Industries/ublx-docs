@@ -14,8 +14,8 @@ Commands:
   help  Print this message or the help of the given subcommand(s)
 
 Options:
-  -i, --input <INPUT>...  Input file(s) to parse (can specify multiple)
-  -o, --output <OUTPUT>   Output folder path (defaults to temp file if not specified). Creates filename.zahirscan.out in the folder for each input file
+  -i, --input <INPUT>...  Input file(s) or directories to parse (can specify multiple). Directories are walked recursively; Zarr `.zarr` store roots stay one input
+  -o, --output <OUTPUT>   Output folder path (defaults to temp file if not specified). Creates `{name}.zahirscan.out` in the folder for each input file. Nested files from a directory walk use path-derived names (`c1/same.txt` → `c1__same.txt`)
   -f, --full              Output mode: full metadata (for development/debugging). Default is templates-only mode (minimal JSON with templates & writing footprint)
   -d, --dev               Development mode: enables debug logging. Default is production mode (info level only). This disables progress bars if enabled
   -r, --redact            Redact file paths in output (show only filename as ***/filename.ext). Useful for privacy when sharing output JSON
@@ -30,6 +30,7 @@ Options:
 | Invocation | Behavior |
 |------------|----------|
 | `zahirscan -i FILE ...` | Run Phase 1 + Phase 2 on each input path |
+| `zahirscan -i DIR` | Walk files under `DIR` and emit one card per file (`Zarr` `.zarr` roots stay one store) |
 | `zahirscan init` | Write embedded default config to the user config dir for editing |
 | `zahirscan --help` / `zahirscan help` | Global or subcommand help |
 
@@ -52,8 +53,8 @@ The CLI merges this file over the embedded default on each run. The library API 
 
 | Flag | Description |
 |------|-------------|
-| `-i, --input <INPUT>...` | **Required for a parse run.** One or more files or directories to process. Repeat `-i` or pass multiple paths after a single `-i`. |
-| `-o, --output <OUTPUT>` | Directory for output files. Each input basename gets `{name}.zahirscan.out` inside this folder. If omitted, output goes to a **temporary directory** (see your system temp). |
+| `-i, --input <INPUT>...` | **Required for a parse run.** One or more files or directories to process. Repeat `-i` or pass multiple paths after a single `-i`. A directory is walked recursively (default; no extra flag). Regular files become one card each. A `Zarr` store root (`.zarr`) is kept as one store and is not walked as files. `[filter]` ignore patterns and `ignore_hidden_files` still skip matching names, including ignored directories such as hidden folders. |
+| `-o, --output <OUTPUT>` | Directory for output files. Explicit file arguments keep basename names (`{basename}.zahirscan.out`). Nested files discovered by walking a directory use a flattened relative path so `c1/same.txt` and `c2/same.txt` write `c1__same.txt.zahirscan.out` and `c2__same.txt.zahirscan.out`. Top-level files in the walked directory keep basename names. If omitted, output goes to a **temporary directory** (see your system temp). |
 | `-f, --full` | **Full** output mode: everything in templates-only mode **plus** file statistics, processing time, and before/after size comparison. Intended for development and debugging. |
 | *(default)* | **Templates-only** mode: minimal JSON with templates, writing footprint (text/markdown/HTML), and per-format metadata where the pipeline produces it. |
 | `-d, --dev` | Debug logging (`trace`/`debug` level). **Disables progress bars** even when `-p` is set. |
@@ -100,7 +101,7 @@ Share results without leaking home-directory paths:
 zahirscan -i /home/user/project.log -r -o ./shared
 ```
 
-Text and tabular only (skip ffprobe and image probes):
+Text and tabular only (skip ffprobe and image probes). A directory argument is walked:
 
 ```bash
 zahirscan -i mixed/ -n -o ./out

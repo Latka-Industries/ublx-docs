@@ -61,7 +61,7 @@ let result = extract_zahir_from_stream(
 
 ## Inputs & config
 
-- **Paths:** single (`&str`, `String`) or multiple (`&[&str]`, `Vec<String>`, …)
+- **Paths:** single (`&str`, `String`) or multiple (`&[&str]`, `Vec<String>`, …). A directory path is walked the same way as CLI `-i dir`; `Zarr` store roots stay one path.
 - **Config:** `None` → embedded default; `Some(&config)` → custom `RuntimeConfig`
 - **Output dir:** optional path for CLI-style file writes from library calls
 
