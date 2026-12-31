@@ -9,6 +9,7 @@ Focus with **t**. Requires ZahirScan enrichment for that path. Same data in the 
 | Source | Content |
 |--------|---------|
 | Logs / repetitive text | Patterns with `[PLACEHOLDER]` tokens and example values |
+| JSON | One-level `pattern` strings; nested files may also include `nested_paths` |
 | Structured text | Repeated headers / outlines as patterns |
 | Other formats | Whatever ZahirScan put in `templates[]` — often empty; Metadata/Writing may still fill |
 
