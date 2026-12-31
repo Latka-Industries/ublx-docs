@@ -40,6 +40,7 @@ Every scan includes `templates` and `file_type`. Full mode adds counts and timin
 | Source files | `code_metadata` | [Code](/zahirscan/metadata/code) |
 | Web pages | `html_metadata` | [HTML](/zahirscan/metadata/html) |
 | Jupyter notebooks | `jupyter_metadata` | [Jupyter notebooks](/zahirscan/metadata/jupyter) |
+| PEM certificates | `pem_metadata` | [PEM certificates](/zahirscan/metadata/pem) |
 | ZIP, TAR & 7z | `zip_metadata`, `archive_metadata`, `sevenz_metadata` | [Archives](/zahirscan/metadata/archives) |
 
 Tabular formats share [column statistics](/zahirscan/metadata/column-statistics) (`ColumnStat`, typed stat objects). Array and catalog formats use layout blocks instead — see [when there are no columns](/zahirscan/metadata/column-statistics#array-and-catalog-stats).
