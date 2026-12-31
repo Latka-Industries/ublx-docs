@@ -83,10 +83,15 @@ See [Jupyter notebook metadata](/zahirscan/metadata/jupyter).
 | Format | Extensions |
 |--------|------------|
 | ZIP | `.zip` |
+| 7z | `.7z` |
 | TAR | `.tar` |
 | TAR.GZ | `.tar.gz`, `.tgz` |
 | TAR.BZ2 | `.tar.bz2` |
 | TAR.XZ | `.tar.xz` |
+
+`.7z` is detected by extension, or by the 7z signature when the extension is unknown. ZahirScan **does not unpack** archives into templates. `sevenz_metadata` lists header-only entries, sizes, and counts. Encrypted headers skip listing; declared entry counts and uncompressed totals are capped.
+
+See [Archive metadata](/zahirscan/metadata/archives).
 
 ## Code & scripts
 
