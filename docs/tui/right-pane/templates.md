@@ -12,6 +12,8 @@ Focus with **t**. Requires ZahirScan enrichment for that path. Same data in the 
 | Structured text | Repeated headers / outlines as patterns |
 | Other formats | Whatever ZahirScan put in `templates[]` — often empty; Metadata/Writing may still fill |
 
+ZahirScan omits empty or whitespace-only patterns. Blank-line counts belong on the Metadata pane (`blank_line_count`) when present.
+
 Content comes from the snapshot’s Zahir JSON — not recomputed on every keypress. Schema: [ZahirScan: Template mining](/zahirscan/templates).
 
 ## TUI (v0.2.4+)

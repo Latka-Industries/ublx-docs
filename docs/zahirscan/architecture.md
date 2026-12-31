@@ -13,6 +13,7 @@ ZahirScan runs a **two-phase** pipeline with parallel Rayon workers, memory-mapp
 
 - Per-format metadata extraction
 - Template mining and writing footprint (exact-pattern, then shape fallback for text/markdown)
+- Empty or whitespace-only template patterns are dropped before output; blank-line counts stay in metadata
 - Single Rayon pool; chunk sizes and `with_min_len` batching derived from Phase 1 statistics
 
 ## Path batching

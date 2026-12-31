@@ -4,6 +4,8 @@ Use ZahirScan from Rust to drive batch jobs, custom pipelines, or embedding in t
 
 **API reference:** [docs.rs/zahirscan](https://docs.rs/zahirscan) — `ZahirScanResult`, `Output`, `OutputSink`, `Template`, `WritingFootprint`, and per-format metadata types.
 
+`Template.pattern` is never empty or whitespace-only in library output. Blank lines belong in metadata (`blank_line_count`) when the format tracks them.
+
 ## Collect all outputs
 
 ```rust

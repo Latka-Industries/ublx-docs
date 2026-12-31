@@ -32,6 +32,8 @@ A **template** is one recurring pattern with placeholders. They are stored in th
 
 Output sorts templates by **`count`** descending (most common first).
 
+Empty or whitespace-only `pattern` rows are omitted. Blank lines are counted in `blank_line_count` on log, JSON, and code metadata, not as a template.
+
 ### Placeholder families (by category)
 
 | Category | Typical placeholders |

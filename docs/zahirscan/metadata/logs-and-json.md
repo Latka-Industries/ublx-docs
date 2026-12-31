@@ -4,7 +4,7 @@ outline: deep
 
 # Logs & JSON metadata
 
-Log and JSON files use structure heuristics — not [column statistics](/zahirscan/metadata/column-statistics). Logs may still produce [templates](/zahirscan/templates) from line patterns.
+Log and JSON files use structure heuristics — not [column statistics](/zahirscan/metadata/column-statistics). Logs may still produce [templates](/zahirscan/templates) from line patterns. Blank lines are recorded in `blank_line_count` and are not emitted as empty templates.
 
 ## `log_metadata`
 

@@ -8,7 +8,7 @@ UBLX uses ZahirScan for deep previews, Templates / Metadata / Writing panes, and
 
 | Capability | Summary |
 |------------|---------|
-| **Template mining** | Repeated patterns in logs and text → templates with placeholders |
+| **Template mining** | Repeated patterns in logs and text → templates with placeholders. Empty or whitespace-only patterns are omitted; blank lines stay in `blank_line_count` when the format tracks them |
 | **Metadata** | Per-format stats — media codecs, document properties, tabular schemas, SQLite schema, etc. |
 | **Size reduction** | Output JSON is typically **80–95% smaller** than raw while preserving structure |
 | **Performance** | Memory-mapped I/O, adaptive Rayon batching, fd-limit path batching |
