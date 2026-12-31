@@ -110,7 +110,7 @@ Typical reduction on template-eligible content is **80–95%**. Column-heavy fil
 | **Documents** | DOCX, XLSX, PPTX, PDF, EPUB (metadata path) | `docx_metadata`, `pdf_metadata`, … |
 | **Settings** | INI, TOML, YAML, XML | Recursive schema stats, no line templates |
 | **SQLite** | `.db`, … | `sqlite_metadata` with per-table column info |
-| **Models** | ONNX, GGUF, TFLite, Safetensors | Graph/tensor summaries |
+| **Models** | ONNX, GGUF, TFLite, Safetensors, WASM | Graph/tensor/module summaries; WASM is not executed |
 | **Archives / media / code** | ZIP, TAR, 7z, images, video, audio, source files | Entry lists, probes, `code_metadata` |
 | **Jupyter notebooks** | `.ipynb` | `jupyter_metadata` (kernel, cell counts, compact sketch); notebooks are not executed |
 

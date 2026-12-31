@@ -134,7 +134,7 @@ Not every numeric file is a **named table**. CSV and columnar binaries have sche
 | **2-D arrays treated as tables** | NumPy (`.npy`/`.npz` members), Zarr arrays, Tetration datasets (rank ≤ 2, numeric dtype) | `layout.shape` + dtype **and** optional `columns[]` from flattened `common` (same `ColumnStat` objects, names often omitted) |
 | **Layout + catalog only** | HDF5, NetCDF, Zarr store (directory), MATLAB `.mat` (multi-variable) | Per-dataset or per-variable entries with `shape`, dtype/class, paths — no row-wise column profiles |
 | **Global array stats** | MATLAB entries (non-scalar arrays) | `global` on each `MatArrayEntrySummary`: one `num` / `date` / `bool` block for the whole array, not per column |
-| **Tensor / graph inventory** | ONNX, GGUF, TFLite, Safetensors | Tensor or operator summaries — names, dtypes, shapes, counts |
+| **Tensor / graph inventory** | ONNX, GGUF, TFLite, Safetensors, WASM | Tensor, operator, or module summaries — names, dtypes, shapes, counts, imports/exports |
 | **Pickle** | `.pickle`, `.pkl` | `pickle_metadata`: import references and `content_hint`, not column stats |
 
 Rank **> 2** NumPy/Zarr/Tetration arrays keep **`layout.shape`** only; ZahirScan does not flatten them into a `columns` list. Object, structured, and char dtypes skip column profiling.

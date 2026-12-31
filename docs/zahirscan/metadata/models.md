@@ -4,7 +4,7 @@ outline: deep
 
 # Model metadata
 
-ONNX, GGUF, TFLite, and Safetensors parsers return **graph and tensor inventories** — not [column statistics](/zahirscan/metadata/column-statistics). No graph execution or weight loading.
+ONNX, GGUF, TFLite, Safetensors, and WebAssembly parsers return **graph, tensor, and module inventories** — not [column statistics](/zahirscan/metadata/column-statistics). No graph execution, weight loading, or WASM execution.
 
 ## `onnx_metadata`
 
@@ -52,5 +52,20 @@ ONNX, GGUF, TFLite, and Safetensors parsers return **graph and tensor inventorie
 | `header_metadata` | Optional `__metadata__` JSON |
 | `tensor_count`, `tensors` | `{ name, dtype, shape, data_bytes }[]` (capped) |
 | `dtype_counts` | Dtype histogram |
+
+## `wasm_metadata`
+
+`.wasm` modules (`FileType` **Wasm**). Header inventory only; modules are never executed.
+
+| Field | Meaning |
+|-------|---------|
+| `file_size` | File size |
+| `magic_ok` | True when the file starts with `\0asm` |
+| `version` | Module version from the 4-byte header (core modules use `1`) |
+| `section_count` | Full section count |
+| `sections` | Capped `{ id, name, size }[]` (omitted when empty) |
+| `import_count`, `export_count` | Full import / export counts |
+| `imports` | Capped `module.field` names (omitted when empty) |
+| `exports` | Capped export names (omitted when empty) |
 
 Related: [Metadata overview](/zahirscan/metadata/), [Supported formats](/zahirscan/formats).

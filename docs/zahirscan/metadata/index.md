@@ -34,7 +34,7 @@ Every scan includes `templates` and `file_type`. Full mode adds counts and timin
 | Parquet, Arrow, Avro, ORC | `parquet_metadata`, … | [Columnar binary](/zahirscan/metadata/columnar) |
 | NumPy, HDF5, NetCDF, … | `npy_metadata`, `hdf5_metadata`, … | [Scientific arrays](/zahirscan/metadata/scientific-arrays) |
 | Python pickle | `pickle_metadata` | [Python pickle](/zahirscan/metadata/pickle) |
-| ONNX, GGUF, TFLite, Safetensors | `onnx_metadata`, … | [Models](/zahirscan/metadata/models) |
+| ONNX, GGUF, TFLite, Safetensors, WASM | `onnx_metadata`, …, `wasm_metadata` | [Models](/zahirscan/metadata/models) |
 | SQLite databases | `sqlite_metadata` | [SQLite](/zahirscan/metadata/sqlite) |
 | TOML, YAML, INI, XML | `toml_metadata`, … | [Settings & XML](/zahirscan/metadata/settings) |
 | Source files | `code_metadata` | [Code](/zahirscan/metadata/code) |
