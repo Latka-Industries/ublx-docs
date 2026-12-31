@@ -18,6 +18,7 @@ Directory arguments are expanded before Phase 1: regular files are collected rec
 - Per-format metadata extraction
 - Template mining and writing footprint (exact-pattern, then shape fallback for text/markdown)
 - Empty or whitespace-only template patterns are dropped before output; blank-line counts stay in metadata
+- Secret redaction, when opted in (`-s` / `redact_secrets`), runs at output emission after mining so default JSON stays byte-identical
 - Single Rayon pool; chunk sizes and `with_min_len` batching derived from Phase 1 statistics
 
 ## Path batching

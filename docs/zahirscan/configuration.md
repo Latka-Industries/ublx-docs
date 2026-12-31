@@ -27,6 +27,7 @@ Pass `Some(&config)` for a custom `RuntimeConfig`; `RuntimeConfig::new()` matche
 |-----|--------|
 | `ignore_patterns` | Skip basenames: exact (`.DS_Store`), suffix (`*.swp`), prefix (`prefix*`) |
 | `ignore_hidden_files = true` | Skip Unix hidden files (basename starts with `.`) |
+| `redact_secrets = false` | Opt-in: redact likely secrets in templates, examples, and cheap metadata strings at output emission. Default `false` so JSON stays unchanged. CLI `-s` / `--redact-secrets` also enables it. |
 
 These rules apply to listed files and to files and directories found when `-i` is a directory. Ignored directories (for example hidden folders when `ignore_hidden_files` is true) are not walked.
 
