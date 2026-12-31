@@ -16,6 +16,7 @@ export const metadataNavItems = [
   { text: 'Settings & XML', link: '/zahirscan/metadata/settings' },
   { text: 'Code', link: '/zahirscan/metadata/code' },
   { text: 'HTML', link: '/zahirscan/metadata/html' },
+  { text: 'Jupyter notebooks', link: '/zahirscan/metadata/jupyter' },
   { text: 'Archives', link: '/zahirscan/metadata/archives' },
 ]
 

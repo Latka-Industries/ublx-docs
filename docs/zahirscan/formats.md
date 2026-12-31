@@ -59,6 +59,16 @@ ZahirScan **does not unpickle** files. It walks opcodes read-only (like `picklet
 
 See [Python pickle metadata](/zahirscan/metadata/pickle).
 
+## Jupyter notebooks
+
+| Format | Extensions |
+|--------|------------|
+| Jupyter notebook | `.ipynb` |
+
+`.ipynb` is detected by extension, including paths that do not exist on disk. ZahirScan **does not execute** notebooks. `jupyter_metadata` records kernelspec / language, cell counts by type, and a compact capped sketch of markdown vs code cells.
+
+See [Jupyter notebook metadata](/zahirscan/metadata/jupyter).
+
 ## Models
 
 | Format | Extensions |
