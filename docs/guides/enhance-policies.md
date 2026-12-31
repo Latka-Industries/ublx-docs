@@ -4,7 +4,7 @@
 
 Optional `[[enhance_policy]]` rows may skip auto-Zahir for a path prefix. They do not replace the built-in table. The **longest matching** prefix wins.
 
-Force-migrate of a pre-0.4.0 toml **drops** existing `[[enhance_policy]]` rows. Re-add a skip after migrate if you still need one.
+Force-migrate of a pre-0.4.0 toml **keeps** existing `[[enhance_policy]]` rows.
 
 ## Fields
 

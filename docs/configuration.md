@@ -96,7 +96,7 @@ path = "vendor"
 policy = "manual"
 ```
 
-Force-migrate of a pre-0.4.0 toml **drops** `[[enhance_policy]]`. Re-add a `manual` row after migrate if you still want a subtree skip. TUI / web **Space** → **p** on a directory can write a new row.
+Force-migrate of a pre-0.4.0 toml **keeps** `[[enhance_policy]]`. TUI / web **Space** → **p** on a directory can write or change a row.
 
 See [Enhance policies](/guides/enhance-policies).
 
@@ -108,8 +108,8 @@ Pre-0.4.0 catalogs and configs are not kept readable. The first 0.4.0 open **for
 
 **TOML:** rewrite global, local, and last-applied `ublx.toml` / `.ublx.toml`:
 
-- Drop `enable_enhance_all`, `ask_enhance_on_new_root`, `[[enhance_policy]]`
-- Keep theme, layout, hash, hidden files, user `exclude`, and other still-valid keys
+- Drop `enable_enhance_all` and `ask_enhance_on_new_root`
+- Keep subtree `[[enhance_policy]]`, theme, layout, hash, hidden files, user `exclude`, and other still-valid keys
 - Do **not** copy built-in excludes into the file
 
 `query` / `doctor` / `serve` refuse a pre-0.4.0 DB until migration + snapshot finish. Run `ublx` or `ublx --snapshot-only` in that directory. Old binaries are not supported after 0.4.0.
