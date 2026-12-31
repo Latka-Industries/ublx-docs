@@ -112,6 +112,7 @@ Typical reduction on template-eligible content is **80–95%**. Column-heavy fil
 | **SQLite** | `.db`, … | `sqlite_metadata` with per-table column info |
 | **Models** | ONNX, GGUF, TFLite, Safetensors | Graph/tensor summaries |
 | **Archives / media / code** | ZIP, TAR, images, video, audio, source files | Entry lists, probes, `code_metadata` |
+| **Jupyter notebooks** | `.ipynb` | `jupyter_metadata` (kernel, cell counts, compact sketch); notebooks are not executed |
 
 See [Metadata extraction](/zahirscan/metadata/) for field-by-field descriptions.
 
