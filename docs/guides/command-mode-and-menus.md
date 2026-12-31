@@ -39,7 +39,7 @@ Open the context menu with **Space** on the highlighted row. Choose a row with *
 | **o** | Open | Terminal and/or GUI editor |
 | **f** | Show in folder | Reveal in Finder / Explorer (platform-dependent) |
 | **p** | Enhance policy | **Directories only** — set subtree `auto` / `never` for ZahirScan on snapshot |
-| **z** | Enhance with ZahirScan | Per-file enrich when `enable_enhance_all` is false |
+| **z** | Enhance with ZahirScan | Manual update: enrich this file after snapshot |
 | **l** | Add to Lens | Opens lens picker — see [Making and exporting lenses](/guides/lenses) |
 | **c** | Copy path | Relative path to clipboard |
 | **j** | Copy Zahir JSON | When snapshot already has Zahir JSON for that file |
@@ -70,7 +70,7 @@ No full quick-actions menu. **Space** on a duplicate member:
 
 ### Enhance policy submenu
 
-When **p** is available on a **directory** row, the submenu sets how ZahirScan runs under that path prefix on future snapshots (`auto` vs `never`). Details: [Enhance policies](/guides/enhance-policies).
+When **p** is available on a **directory** row, the submenu sets a subtree skip (`manual`) or leaves the built-in Zahir run rule in charge (`auto`). Details: [Enhance policies](/guides/enhance-policies).
 
 ---
 
@@ -92,7 +92,7 @@ Multi-select works on the **contents** (middle) pane in **Snapshot** and **Lense
 | **a** | Add to Lens / Add to other Lens (same picker as quick actions **l**) |
 | **r** | Bulk rename paths (via `$EDITOR`) |
 | **d** | Delete files, or remove from current lens on **Lenses** tab |
-| **z** | Enhance with ZahirScan (shown when selected rows are eligible and `enable_enhance_all` is off) |
+| **z** | Enhance with ZahirScan (shown when selected rows are eligible) |
 
 Background enhance and delete operations show **toasts** when they finish.
 
@@ -202,6 +202,6 @@ On **Settings**, **Space** does not open file quick actions. Useful keys:
 
 - [TUI & modes](/tui/) — three-pane layout and main tabs
 - [Making and exporting lenses](/guides/lenses)
-- [Path-only vs full enhance](/guides/path-only-vs-full-enhance)
+- [Path catalog vs Zahir](/guides/path-only-vs-full-enhance)
 - [Enhance policies](/guides/enhance-policies)
 - [Headless snapshot + export](/guides/headless-snapshot-export)

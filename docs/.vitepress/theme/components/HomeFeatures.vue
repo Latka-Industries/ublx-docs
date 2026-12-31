@@ -73,18 +73,18 @@ const features: HomeFeature[] = [
   },
   {
     id: 'enhance',
-    title: 'Path-only or full enhance',
+    title: 'Path catalog, then Zahir',
     details:
-      'Lightweight path catalogs by default; batch or on-demand ZahirScan enrichment when you need depth.',
+      'Snapshot writes the path catalog first; auto-Zahir and manual Enhance fill depth when you need it.',
     backTitle: 'Fast index first, ZahirScan when you need depth',
     stacks: [
       {
         id: 'enhance-nefaxer',
         product: 'Nefaxer',
         accent: '#0EA5E9',
-        body: 'Default snapshot is path + filetype only — a quick walk without opening every file.',
+        body: 'Snapshot writes a path catalog first — a quick walk that other processes can read while Zahir patches.',
         link: '/guides/path-only-vs-full-enhance',
-        linkLabel: 'Path-only vs full enhance',
+        linkLabel: 'Path catalog vs Zahir',
       },
       {
         id: 'enhance-zahir',
@@ -98,7 +98,7 @@ const features: HomeFeature[] = [
         id: 'enhance-ublx',
         product: 'UBLX',
         accent: '#7C3AED',
-        body: 'enable_enhance_all and [[enhance_policy]] let you scope auto vs manual enhance per subtree.',
+        body: 'Auto-Zahir follows a built-in kind/size rule. Manual Enhance updates a file; a manual prefix can skip auto-Zahir.',
         link: '/configuration',
         linkLabel: 'UBLX configuration',
         secondaryLink: '/guides/enhance-policies',
@@ -223,7 +223,7 @@ const features: HomeFeature[] = [
         id: 'headless-ublx',
         product: 'UBLX',
         accent: '#7C3AED',
-        body: 'ublx --snapshot-only / --export for CI; ublx query and ublx doctor read the catalog without the TUI; optional ublx serve (--features serve or ui) exposes HTTP / a browser SPA.',
+        body: 'ublx --snapshot-only / --children / --export for CI; ublx roots, query, and doctor read catalogs without the TUI; optional ublx serve (--features serve or ui) exposes HTTP / a browser SPA.',
         link: '/guides/headless-snapshot-export',
         linkLabel: 'Headless snapshot + export',
         secondaryLink: '/cli',

@@ -4,44 +4,56 @@ Quick answers about UBLX, Nefaxer, and ZahirScan. For workflows and flags, see t
 
 ## What is UBLX?
 
-UBLX is a **terminal catalog** for a project directory: index once, browse paths in a flat TUI, enrich files on demand, and export or diff snapshots. It is built on [Nefaxer](/nefaxer/) for indexing and [ZahirScan](/zahirscan/) for deep metadata when you enhance.
+UBLX is a **catalog**, not a file manager. It turns **one folder into one ubli**: a per-root SQLite snapshot you browse in a flat TUI, enrich with ZahirScan, and query from the CLI. Indexing uses [Nefaxer](/nefaxer/); deep metadata uses [ZahirScan](/zahirscan/).
 
 ## How do the three projects fit together?
 
 | Tool          | Role                                                                                                                                   |
 | ------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
 | **Nefaxer**   | Parallel directory walk → SQLite snapshot, change detection, optional content hashes                                                   |
-| **ZahirScan** | Template mining and per-format metadata when you batch- or on-demand enhance                                                           |
-| **UBLX**      | TUI, lenses, Delta tab, config, headless `--snapshot-only` / `--export`, `query` / `doctor` / `serve` (`--url` client), per-root cache |
+| **ZahirScan** | Template mining and per-format metadata during snapshot auto-Zahir and manual Enhance                                                  |
+| **UBLX**      | TUI, lenses, Delta tab, config, headless `--snapshot-only` / `--export`, `query` / `doctor` / `roots` / `serve` (`--url` client), per-root cache |
 
 See [Install](/getting-started), [Nefaxer UBLX integration](/nefaxer/ublx), and [ZahirScan UBLX integration](/zahirscan/ublx).
 
-## Why is my catalog “path-only”?
+## Why are some rows missing Zahir JSON?
 
-By default UBLX only stores **paths and filetype hints** on snapshot — fast for large trees. Rich previews and Metadata / Writing tabs need **ZahirScan** output.
+Snapshot writes the **path catalog first**, then auto-runs ZahirScan by a built-in kind/size rule (budget: 10,000 files or 2 GiB). Files that miss the rule, hit the budget, or sit under a `[[enhance_policy]]` `manual` prefix stay path-only until you **Enhance** them.
 
-- Turn on full enhance globally: `enable_enhance_all = true` or `ublx --full-snapshot`
-- Scope enhance per folder: `[[enhance_policy]]` with `policy = "auto"` or `"manual"`
-- Enhance one file in the TUI: **Enhance with ZahirScan** (quick actions)
+- Manual **Enhance with ZahirScan** (quick actions / multi-select) **updates** a file after snapshot
+- Skip auto-Zahir for a subtree: `[[enhance_policy]]` with `policy = "manual"`
+- `enable_enhance_all`, `--enhance-all`, and `--full-snapshot` are removed in 0.4.0
 
-Details: [Path-only vs full enhance](/guides/path-only-vs-full-enhance), [Enhance policies](/guides/enhance-policies), [Configuration](/configuration).
+Details: [Path catalog vs Zahir](/guides/path-only-vs-full-enhance), [Enhance policies](/guides/enhance-policies), [Configuration](/configuration).
 
 ## Where is the index stored?
 
-UBLX keeps a **per-root SQLite catalog** under your user cache (`ubli/`, keyed by sanitized path + hash). Local project behavior lives in `.ublx.toml` or `ublx.toml` in the indexed directory. Nefaxer can also use a standalone `.nefaxer` index in-tree when you run the CLI directly.
+UBLX keeps a **per-root SQLite catalog** (ubli) under your user cache (`ubli/`, keyed by sanitized path + hash). One folder → one ubli. Nested catalogs stay distinct. Local project behavior lives in `.ublx.toml` or `ublx.toml` in the indexed directory. Nefaxer can also use a standalone `.nefaxer` index in-tree when you run the CLI directly.
 
 ## Is UBLX a file manager?
 
-No. It is aimed at **project trees**: snapshot browse, lenses, Delta diffs, duplicate detection, and headless export — not drag-and-drop or bulk rename across the OS.
+No. It is a catalog for **project trees**: one folder, one ubli, snapshot browse, lenses, Delta diffs, duplicate detection, and headless export — not drag-and-drop or bulk rename across the OS.
 
 ## How do I run UBLX without the TUI?
 
 ```bash
 ublx --snapshot-only /path/to/project
-ublx --full-snapshot --export /path/to/project
+ublx --snapshot-only --export /path/to/project
+ublx --snapshot-only DIR [DIR…]
+ublx --snapshot-only --children DIR
 ```
 
-See [Headless snapshot + export](/guides/headless-snapshot-export).
+Agent loop: `ublx roots --json` → `ublx doctor DIR --json` → snapshot if stale → `ublx query DIR --json`. CLI `--json` objects include `schema_version: 1`.
+
+See [CLI](/cli) and [Headless snapshot + export](/guides/headless-snapshot-export).
+
+## What happens to a pre-0.4.0 catalog?
+
+0.4.0 **force-migrates**. There is no old-format reader. `query` / `doctor` / `serve` refuse a pre-0.4.0 DB until you run `ublx` or `ublx --snapshot-only` in that directory. That rewrite resnapshots under the current excludes and Zahir rule, keeps lenses, and rewrites tomls (drops Enhance-as-setting keys). See [Configuration](/configuration#force-migrate-pre-040).
+
+## Do I install `ublx-web`?
+
+No. Users install **`ublx`**. 0.4.0 publishes every `ublx-*` crate, including `ublx-web`, at the linked workspace version. `ublx-web` on crates.io is the WASM UI **source**. `cargo install ublx --features ui` still embeds `assets/web-ui/` from the `ublx` tarball. Homebrew / git remain valid.
 
 ## Why is `ublx serve` a blank page / 404 on `/`?
 
@@ -54,7 +66,7 @@ cargo install ublx --features ui
 
 Then `ublx serve . --open`. Log should mention `serve UI static mount (Embedded)`.
 
-Default `cargo install ublx` is **TUI + query/doctor** — no HTTP server. Add `--features serve` for API-only, or `--features ui` for serve + browser UI.
+Default `cargo install ublx` is **TUI + query/doctor/roots** — no HTTP server. Add `--features serve` for API-only, or `--features ui` for serve + browser UI.
 
 ## Where is the Rust API documentation?
 
@@ -126,6 +138,6 @@ UBLX is in **active development** — expect breaking changes. Watch the [UBLX r
 ## Something broke — where do I look?
 
 1. [CLI](/cli) and [Configuration](/configuration)
-2. Snapshot vs enhance: [Path-only vs full enhance](/guides/path-only-vs-full-enhance)
+2. Snapshot vs Zahir: [Path catalog vs Zahir](/guides/path-only-vs-full-enhance)
 3. Keys and panes: [TUI overview](/tui/) and [Command mode & menus](/guides/command-mode-and-menus)
 4. Open an issue on the relevant GitHub repo (UBLX, Nefaxer, or ZahirScan)

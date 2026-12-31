@@ -8,15 +8,31 @@ Use UBLX without the TUI for automation, CI, or batch artifacts.
 ublx --snapshot-only /path/to/project
 ```
 
-Creates or updates the SQLite snapshot and writes local config if the directory had none.
+Creates or updates the SQLite snapshot (ubli) and writes local config if the directory had none. Snapshot writes the path catalog, then auto-Zahir using the built-in run rule. `--full-snapshot` is gone.
 
-## Full metadata snapshot
+## Batch many catalogs
+
+One folder → one ubli.
 
 ```bash
-ublx --full-snapshot /path/to/project
+ublx --snapshot-only DIR [DIR…]
+ublx --snapshot-only --children DIR
 ```
 
-Equivalent to `--snapshot-only --enhance-all` — sets `enable_enhance_all = true` in new local config and runs ZahirScan for all files this pass.
+`--children` snapshots each **immediate** subdirectory of `DIR` as its own catalog. It does not snapshot `DIR` itself. Hidden names and built-in artifact / default-exclude names are skipped. Grandchildren are not separate roots.
+
+Multiple `DIR`s or `--children` without `--snapshot-only` fail closed. `--export` applies to one catalog. A failed root does not stop the rest of the batch; the process exits non-zero if any root failed.
+
+## Agent loop
+
+```text
+ublx roots --json
+ublx doctor DIR --json
+ublx --snapshot-only DIR     # if last_snapshot_ns is stale or tree_newer_than_db is true
+ublx query DIR --json
+```
+
+CLI `--json` includes `schema_version: 1`.
 
 ## Export flat Zahir JSON
 
@@ -24,16 +40,12 @@ Equivalent to `--snapshot-only --enhance-all` — sets `enable_enhance_all = tru
 ublx --snapshot-only --export /path/to/project
 ```
 
-Writes one JSON file per enhanced path under `ublx-export/` (flat `{path}.json` layout). For the richest output, run after a full snapshot or with `[[enhance_policy]]` rows set to `auto` on the paths you care about:
-
-```bash
-ublx --full-snapshot --export /path/to/project
-```
+Writes one JSON file per path that already has Zahir JSON under `ublx-export/` (flat `{path}.json` layout). Snapshot auto-Zahir fills eligible files; manual Enhance can add more before a later export.
 
 ## Suggested pipeline
 
-1. Index path-only for speed: `ublx --snapshot-only`
-2. Edit `.ublx.toml` / `ublx.toml` — add `[[enhance_policy]]` for subtrees that need Zahir
-3. Re-snapshot and export: `ublx --snapshot-only --export`
+1. Snapshot: `ublx --snapshot-only`
+2. Optional: **Enhance** path-only files you care about
+3. Export: `ublx --snapshot-only --export` or `ublx --export`
 
-Or one shot for small trees: `ublx --full-snapshot --export`.
+Or one shot: `ublx --snapshot-only --export`.

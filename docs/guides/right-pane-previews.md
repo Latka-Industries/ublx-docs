@@ -19,9 +19,9 @@ Tab reference: [Viewer](/tui/right-pane/viewer), [Templates](/tui/right-pane/tem
 
 | Situation | What you see |
 |-----------|--------------|
-| Default first snapshot | Strong **Viewer** previews from file paths; Zahir tabs mostly empty |
+| Path catalog (Zahir not yet written) | Strong **Viewer** previews from file paths; Zahir tabs mostly empty |
 | **Enhance with ZahirScan** (**Space** → **z**) | All four tabs populate for that file |
-| `enable_enhance_all` or `policy = "auto"` | Batch enrich on snapshot — [Path-only vs full enhance](/guides/path-only-vs-full-enhance) |
+| Snapshot auto-Zahir | Eligible files get Zahir JSON by the built-in kind/size rule — [Path catalog vs Zahir](/guides/path-only-vs-full-enhance) |
 | Unsupported format | Viewer may still preview; Templates / Metadata / Writing stay empty — [Supported formats](/zahirscan/formats) |
 
 ZahirScan writes JSON into the snapshot DB; UBLX reads it on row select — it does not re-run extraction on every keypress.
@@ -61,5 +61,5 @@ Optional host tools (`tree`, `resvg`, PDF rasterizers, `ffmpeg`, …): [Install]
 ## Related
 
 - [Snapshot & browse](/guides/snapshot-and-browse) — catalog workflow
-- [Enhance policies](/guides/enhance-policies) — `auto` / `manual` / `never` per prefix
+- [Enhance policies](/guides/enhance-policies) — optional `manual` skip per prefix
 - [Layout & keys](/tui/layout-and-keys) — pane focus and scrolling

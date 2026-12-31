@@ -47,4 +47,4 @@ Focus: **v** / **t** / **m** / **w**. **Shift+Tab** cycles. **Shift+F** fullscre
 
 - [Install](/getting-started) — first snapshot
 - [Configuration](/configuration) — keys that change TUI behavior
-- [Path-only vs full enhance](/guides/path-only-vs-full-enhance) — what fills Metadata / Templates / Writing
+- [Path catalog vs Zahir](/guides/path-only-vs-full-enhance) — what fills Metadata / Templates / Writing

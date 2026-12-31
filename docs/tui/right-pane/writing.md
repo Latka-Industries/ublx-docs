@@ -15,7 +15,7 @@ If the file type does not produce writing stats, the tab may be empty or minimal
 
 ## When data appears
 
-Requires enhanced snapshot JSON (not path-only). Use **Enhance with ZahirScan** (**z** in quick actions) or batch/policy enhance — [Path-only vs full enhance](/guides/path-only-vs-full-enhance).
+Requires Zahir JSON. Snapshot auto-Zahir fills eligible files; otherwise use **Enhance with ZahirScan** (**z** in quick actions) — [Path catalog vs Zahir](/guides/path-only-vs-full-enhance).
 
 ## Related
 

@@ -1,40 +1,36 @@
 # Enhance policies
 
-`[[enhance_policy]]` rows override global `enable_enhance_all` for specific path prefixes. The **longest matching** prefix wins.
+0.4.0 snapshot auto-Zahir uses a **built-in kind/size rule** (see [Configuration](/configuration#zahir-run-rule)). `enable_enhance_all` is gone.
+
+Optional `[[enhance_policy]]` rows may skip auto-Zahir for a path prefix. They do not replace the built-in table. The **longest matching** prefix wins.
+
+Force-migrate of a pre-0.4.0 toml **drops** existing `[[enhance_policy]]` rows. Re-add a skip after migrate if you still need one.
 
 ## Fields
 
 ```toml
 [[enhance_policy]]
 path = "relative/prefix"
-policy = "auto"   # or "manual"
+policy = "manual"   # skip auto-Zahir; or "auto" to leave the built-in rule in charge
 ```
 
-- **`auto`** — ZahirScan runs on snapshot for files under `path`
-- **`manual`** — path-only on snapshot; enrich via TUI when needed
+- **`manual`** — skip auto-Zahir on snapshot under `path`; enrich via TUI / web **Enhance with ZahirScan**
+- **`auto`** — do not skip; the kind/size rule still decides which files auto-run
 
-## Example: monorepo
+## Example: skip vendor
 
 ```toml
-enable_enhance_all = false
-
-[[enhance_policy]]
-path = "packages/core"
-policy = "auto"
-
 [[enhance_policy]]
 path = "packages/core/vendor"
 policy = "manual"
-
-[[enhance_policy]]
-path = "assets/screenshots"
-policy = "auto"
 ```
 
-`packages/core/vendor` is manual (longer match). Other files under `packages/core` get batch enhance. Everything else stays path-only unless you enhance on demand.
+Files under `packages/core/vendor` stay path-only on snapshot. Other files follow the built-in Zahir run rule.
+
+TUI / web: **Space** → **p** on a **directory** row writes a subtree policy.
 
 ## Headless runs
 
-Policies apply to `ublx --snapshot-only` and `--full-snapshot` the same as the TUI. Tune policies before `--export` so `ublx-export/` contains Zahir JSON only where you need it.
+Policies apply to `ublx --snapshot-only` the same as the TUI. `--full-snapshot` is gone. Manual Enhance still updates a file after snapshot.
 
-See also [Path-only vs full enhance](/guides/path-only-vs-full-enhance).
+See also [Path catalog vs Zahir](/guides/path-only-vs-full-enhance).

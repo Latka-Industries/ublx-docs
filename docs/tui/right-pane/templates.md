@@ -33,7 +33,7 @@ Content comes from the snapshot’s Zahir JSON — not recomputed on every keypr
 
 ## When the tab is empty
 
-- **Path-only** catalog — run [enhance](/guides/path-only-vs-full-enhance) on the file or subtree
+- Path-only row — wait for snapshot auto-Zahir or run [manual Enhance](/guides/path-only-vs-full-enhance) on the file
 - Format not supported — see [ZahirScan formats](/zahirscan/formats)
 - Policy `never` on the path — [Enhance policies](/guides/enhance-policies)
 

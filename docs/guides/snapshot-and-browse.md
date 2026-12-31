@@ -17,7 +17,7 @@ Directory → Nefaxer (walk + SQLite) → UBLX (Snapshot tab) → optional Zahir
 
 3. UBLX runs a background snapshot (unless disabled), writes SQLite under your user cache (`ubli/`), and opens **Snapshot**.
 
-By default the catalog is **path + filetype only** — fast on large trees. See [Path-only vs full enhance](/guides/path-only-vs-full-enhance) when you need Zahir-backed previews.
+Snapshot writes the **path catalog first**, then auto-runs ZahirScan by the built-in kind/size rule. See [Path catalog vs Zahir](/guides/path-only-vs-full-enhance) when a row is still path-only.
 
 ## What Nefaxer writes
 
@@ -57,6 +57,7 @@ Full key reference: [Command mode & context menus](/guides/command-mode-and-menu
 | **Ctrl+A** → **s** | Background re-index while the TUI stays open |
 | New `ublx <dir>` | Switch project root (when `run_snapshot_on_startup` is true) |
 | `ublx --snapshot-only` | Headless index only — [Headless snapshot + export](/guides/headless-snapshot-export) |
+| Pre-0.4.0 catalog | First 0.4.0 open force-migrates and resnapshots — [Configuration](/configuration#force-migrate-pre-040) |
 
 After a re-snapshot, check the completion toast: open **Delta** only when it reports added/modified/removed counts — not when it says **No changes**.
 
@@ -86,4 +87,5 @@ Per-root SQLite lives under `ubli/` in your user cache (sanitized directory name
 - [Install](/getting-started) — prerequisites and first run
 - [TUI: Snapshot](/tui/snapshot) — tab-specific reference
 - [Right-pane previews](/guides/right-pane-previews) — Viewer, Templates, Metadata, Writing
+- [Path catalog vs Zahir](/guides/path-only-vs-full-enhance)
 - [Making and exporting lenses](/guides/lenses) — saved path subsets

@@ -43,11 +43,12 @@ How much ZahirScan data appears in the right pane:
 
 | Mode | Config / action |
 |------|-----------------|
-| **Path-only** | Default snapshot — fast index, minimal JSON |
-| **Batch enhance** | `enable_enhance_all` or `[[enhance_policy]]` with `policy = "auto"` |
-| **On demand** | **Enhance with ZahirScan** from quick actions or multi-select |
+| **Path catalog** | Snapshot writes path rows first — Viewer previews from disk |
+| **Auto-Zahir** | Built-in kind/size rule on snapshot (budget 10,000 files or 2 GiB) |
+| **Manual Enhance** | **Enhance with ZahirScan** from quick actions or multi-select |
+| **Subtree skip** | Optional `[[enhance_policy]]` with `policy = "manual"` |
 
-See [Path-only vs full enhance](/guides/path-only-vs-full-enhance) and [Enhance policies](/guides/enhance-policies).
+See [Path catalog vs Zahir](/guides/path-only-vs-full-enhance) and [Enhance policies](/guides/enhance-policies).
 
 ## Quick actions overview
 

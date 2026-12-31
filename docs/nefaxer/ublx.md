@@ -26,7 +26,7 @@ UBLX stores per-project SQLite under your user cache (`ubli/`; sanitized dir nam
 | **Open TUI** | Background snapshot on startup (unless disabled) |
 | **Command Mode `s`** | Background re-index |
 | **Switch project** | Re-snapshot for new root (when `run_snapshot_on_startup` is true) |
-| **`ublx --snapshot-only`** | Headless index only |
+| **`ublx --snapshot-only`** | Headless index only; batch with several `DIR`s or `--children` |
 
 **Delta** tab surfaces Nefaxer diff results (added / modified / removed) vs the previous snapshot.
 
@@ -45,4 +45,4 @@ Nefaxer’s walk defaults to **not** descending directory symlinks. From **v0.3.
 | **`nefaxer` CLI** | CI diff reports, custom `.nefaxer` in-repo, dry-run audits |
 | **UBLX TUI** | Browsing, lenses, ZahirScan enhance, export |
 
-For enrich-on-demand workflows after a lightweight index, see [Path-only vs full enhance](/guides/path-only-vs-full-enhance) and [ZahirScan UBLX integration](/zahirscan/ublx).
+For path catalog vs Zahir after snapshot, see [Path catalog vs Zahir](/guides/path-only-vs-full-enhance) and [ZahirScan UBLX integration](/zahirscan/ublx).

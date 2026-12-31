@@ -1,39 +1,43 @@
-# Path-only vs full enhance
+# Path catalog vs Zahir
 
-UBLX separates **fast indexing** from **deep metadata**. Understanding the split keeps large trees usable.
+UBLX separates **fast indexing** from **deep metadata**. Snapshot writes the path catalog first so another process can read path rows while Zahir patches.
 
-## Defaults
+## Defaults (0.4.0)
 
-| Mode | On snapshot | Catalog contains |
+| Stage | On snapshot | Catalog contains |
 |------|-------------|------------------|
-| **Path-only** (default) | Nefaxer walk only | Paths, categories, filetype hints |
-| **Full enhance** | Nefaxer + ZahirScan batch | Zahir JSON for previews, Templates, Metadata, Writing |
+| **Path catalog** | Nefaxer walk, committed first | Paths, categories, filetype hints |
+| **Auto-Zahir** | Built-in kind/size rule + budget | Zahir JSON for eligible files |
+| **Manual Enhance** | Update action after snapshot | Zahir JSON for the files you enhance |
 
-`enable_enhance_all = false` is the default. Turn on full enhance globally, per subtree with `[[enhance_policy]]`, or file-by-file in the TUI.
+`enable_enhance_all`, `--enhance-all`, and `--full-snapshot` are removed. Auto-Zahir is not a setting.
 
-## When to stay path-only
+Always auto-run when non-empty: media, tables, documents, models, archives, and settings formats listed in [Configuration](/configuration#zahir-run-rule). Code / Text / Markdown / Log auto-run at ≥ 4 KiB. Unknown never auto-runs. Budget: 10,000 files or 2 GiB.
 
-- First pass on a **large** directory — see filetype mix without waiting on every file
+## When rows stay path-only
+
+- Files that miss the kind/size rule
+- Auto-Zahir budget spent
+- Subtree `[[enhance_policy]]` with `policy = "manual"`
 - Trees where you only need **Delta** / duplicate / path navigation
-- CI that only needs a snapshot or export skeleton before selective enhance
 
-## When to batch enhance
+## When to wait for Zahir or Enhance
 
-- Smaller projects where you want rich previews immediately
-- Subtrees you always inspect (e.g. `src/`) — use `policy = "auto"` on that prefix
-- Headless export pipelines — prefer `--full-snapshot` or tuned policies before `--export`
+- Rich Viewer extras plus Templates / Metadata / Writing
+- Headless export pipelines — snapshot first (`ublx --snapshot-only`), then `--export` once Zahir JSON exists
+- A few files after a budget stop — **Space** → **z**
 
-## On-demand enhance
+## Manual Enhance
 
-For `policy = "manual"` prefixes (or path-only rows), use **Enhance with ZahirScan** from quick actions or multi-select. Good when only a few files need depth.
+**Enhance with ZahirScan** from quick actions or multi-select **updates** a file. It still works while background Zahir is running. It is not a config flag.
 
 ## Tradeoffs
 
 | Approach | Speed | Depth | Best for |
 |----------|-------|-------|----------|
-| Path-only | Fastest | Shallow | Exploration, huge trees |
-| Policy `auto` on prefix | Medium | Deep in subtree | Monorepos, mixed content |
-| `enable_enhance_all` | Slowest | Deep everywhere | Small roots, full export |
-| On-demand | Pay per file | Deep where needed | Archives, occasional deep dives |
+| Path catalog (before auto-Zahir drains) | Fastest readable catalog | Shallow | Exploration, huge trees |
+| Built-in auto-Zahir | Medium | Deep on eligible files | Default 0.4.0 snapshot |
+| `manual` prefix skip | Fast under that prefix | Path-only until Enhance | Vendor / generated trees |
+| Manual Enhance | Pay per file | Deep where needed | Archives, occasional deep dives |
 
 Next: [Enhance policies](/guides/enhance-policies), [Headless snapshot + export](/guides/headless-snapshot-export).
