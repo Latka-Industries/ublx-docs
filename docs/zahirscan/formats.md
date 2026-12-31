@@ -79,6 +79,16 @@ See [Jupyter notebook metadata](/zahirscan/metadata/jupyter).
 
 See [PEM certificate metadata](/zahirscan/metadata/pem).
 
+## EML email
+
+| Format | Extensions |
+|--------|------------|
+| EML email | `.eml` |
+
+`.eml` is detected by extension, including paths that do not exist on disk. ZahirScan parses MIME headers and reports from, to, subject, date, and attachment names. A short body sketch is enough; the full message and attachment bytes are not dumped. `.eml` is not treated as source (`Code`).
+
+See [EML email metadata](/zahirscan/metadata/eml).
+
 ## Models
 
 | Format | Extensions |

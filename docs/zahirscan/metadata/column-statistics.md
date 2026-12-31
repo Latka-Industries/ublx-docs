@@ -137,6 +137,7 @@ Not every numeric file is a **named table**. CSV and columnar binaries have sche
 | **Tensor / graph inventory** | ONNX, GGUF, TFLite, Safetensors, WASM | Tensor, operator, or module summaries — names, dtypes, shapes, counts, imports/exports |
 | **Pickle** | `.pickle`, `.pkl` | `pickle_metadata`: import references and `content_hint`, not column stats |
 | **PEM certificates** | `.pem`, `.crt`, `.cer` | `pem_metadata`: certificate inventory (subject, issuer, SANs, expiry), not column stats |
+| **EML email** | `.eml` | `eml_metadata`: MIME headers, attachment names, and a short body sketch, not column stats |
 
 Rank **> 2** NumPy/Zarr/Tetration arrays keep **`layout.shape`** only; ZahirScan does not flatten them into a `columns` list. Object, structured, and char dtypes skip column profiling.
 

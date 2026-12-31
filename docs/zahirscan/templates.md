@@ -114,6 +114,7 @@ Typical reduction on template-eligible content is **80–95%**. Column-heavy fil
 | **Archives / media / code** | ZIP, TAR, 7z, images, video, audio, source files | Entry lists, probes, `code_metadata` |
 | **Jupyter notebooks** | `.ipynb` | `jupyter_metadata` (kernel, cell counts, compact sketch); notebooks are not executed |
 | **PEM certificates** | `.pem`, `.crt`, `.cer` | `pem_metadata` (subject, issuer, SANs, expiry); private-key bytes are not mined |
+| **EML email** | `.eml` | `eml_metadata` (from, to, subject, date, attachment names, short body sketch); full bodies are not mined |
 
 See [Metadata extraction](/zahirscan/metadata/) for field-by-field descriptions.
 
