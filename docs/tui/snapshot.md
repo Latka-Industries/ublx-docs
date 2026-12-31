@@ -44,4 +44,4 @@ In the embedded serve SPA (`ublx serve` with `--features ui`), a Command Mode sn
 - [Right-pane previews](/guides/right-pane-previews)
 - [Layout & keys](/tui/layout-and-keys)
 - [Delta](/tui/delta) — same panes, diff-focused middle list
-- [Configuration](/configuration) — `show_hidden_files`, layout percentages, enhance flags
+- [Configuration](/configuration) — `show_hidden_files`, layout percentages, default excludes, Zahir run rule

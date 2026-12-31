@@ -36,7 +36,7 @@ Optional tools improve previews (see [Install](/getting-started)): `tree`, `resv
 
 ## Without ZahirScan JSON
 
-Path-only snapshots still show path-based previews (e.g. `.tet` from disk). Rich markdown/metadata tabs need enhance — [Path-only vs full enhance](/guides/path-only-vs-full-enhance).
+Path catalog rows still show path-based previews (e.g. `.tet` from disk). Templates / Metadata / Writing need Zahir JSON — [Path catalog vs Zahir](/guides/path-only-vs-full-enhance).
 
 ## Related
 

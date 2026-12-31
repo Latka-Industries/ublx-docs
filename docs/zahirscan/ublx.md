@@ -3,20 +3,18 @@
 UBLX treats ZahirScan as the **enrichment layer** on top of Nefaxer’s path catalog.
 
 ```
-Directory → Nefaxer (index) → UBLX (browse) → ZahirScan (enhance → Zahir JSON)
+Directory → Nefaxer (index) → UBLX (browse) → ZahirScan (auto-Zahir / Enhance → Zahir JSON)
 ```
 
 ## When ZahirScan runs
 
 | Trigger | Behavior |
 |---------|----------|
-| **Default snapshot** | Path + filetype only (`enable_enhance_all = false`) |
-| **`enable_enhance_all = true`** | Batch ZahirScan on every file during snapshot |
-| **`[[enhance_policy]]` `policy = "auto"`** | Batch enhance under matching path prefix |
-| **`policy = "manual"`** | Path-only until **Enhance with ZahirScan** in the TUI |
-| **Quick actions / multi-select** | On-demand enhance for selected rows |
+| **Snapshot** | Path catalog first, then auto-Zahir by the built-in kind/size rule and budget |
+| **`[[enhance_policy]]` `policy = "manual"`** | Skip auto-Zahir under that prefix |
+| **Quick actions / multi-select** | Manual **Enhance with ZahirScan** updates selected rows |
 
-Longest matching `path` prefix wins; otherwise global `enable_enhance_all` applies. See [UBLX Configuration](/configuration) and [Enhance policies](/guides/enhance-policies).
+`enable_enhance_all` is removed in 0.4.0. Longest matching `path` prefix wins for a skip; otherwise the built-in rule applies. See [UBLX Configuration](/configuration) and [Enhance policies](/guides/enhance-policies).
 
 ## What UBLX shows
 
@@ -32,13 +30,13 @@ Longest matching `path` prefix wins; otherwise global `enable_enhance_all` appli
 - **TUI:** Command Mode **x** → `ublx-export/` flat `{path}.json`
 - **Headless:** `ublx --snapshot-only --export` — see [Headless snapshot + export](/guides/headless-snapshot-export)
 
-Run `--full-snapshot` or tune enhance policies before export for complete Zahir JSON.
+Export writes Zahir JSON already in the catalog. Snapshot auto-Zahir fills eligible files; manual Enhance can add more.
 
 ## Standalone vs through UBLX
 
 | Approach | Best for |
 |----------|----------|
 | **`zahirscan -i ...`** | One-off files, debugging `-f` / `-r`, custom output folder |
-| **UBLX enhance** | Project catalogs, policies, TUI previews, lens/export workflows |
+| **UBLX snapshot / Enhance** | Project catalogs, TUI previews, lens/export workflows |
 
-Start with [Path-only vs full enhance](/guides/path-only-vs-full-enhance) to choose a workflow.
+Start with [Path catalog vs Zahir](/guides/path-only-vs-full-enhance) to choose a workflow.
