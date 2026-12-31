@@ -14,7 +14,7 @@ It does **not** appear for logs, JSON template runs, or metadata-only formats.
 |----------|------|
 | `writing_footprint` on `MiningResult` | Templates-only path for text-like files |
 | Top-level `writing_footprint` on `Output` | Same metrics, also in templates-only export |
-| `html_metadata` | HTML-specific counts **plus** footprint from body text |
+| `html_metadata` | HTML counts, optional heading/link sketch, **plus** footprint from body text |
 | `epub_metadata` | EPUB bibliographic fields **plus** footprint from spine body |
 
 UBLX shows this in the **Writing** pane (table layout, same family as Metadata).
