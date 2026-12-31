@@ -77,6 +77,11 @@ See [Jupyter notebook metadata](/zahirscan/metadata/jupyter).
 | GGUF | `.gguf` |
 | TensorFlow Lite | `.tflite` |
 | Safetensors | `.safetensors` |
+| WebAssembly | `.wasm` |
+
+`.wasm` is detected by extension, or by the `\0asm` magic when the extension is unknown. ZahirScan **does not execute** modules. `wasm_metadata` validates the header and reports version plus capped sections, imports, and exports. `.wat` / `.wast` stay source (`Code`).
+
+See [Model metadata](/zahirscan/metadata/models).
 
 ## Archives
 
