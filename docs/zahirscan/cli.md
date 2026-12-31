@@ -19,7 +19,7 @@ Options:
   -f, --full              Output mode: full metadata (for development/debugging). Default is templates-only mode (minimal JSON with templates & writing footprint)
   -d, --dev               Development mode: enables debug logging. Default is production mode (info level only). This disables progress bars if enabled
   -r, --redact            Redact file paths in output (show only filename as ***/filename.ext). Useful for privacy when sharing output JSON
-  -s, --redact-secrets    Redact likely secrets in templates, examples, and cheap metadata strings. Default off so templates-only JSON stays unchanged. Independent of `-r`
+  -s, --redact-secrets    Redact likely secrets in templates, examples, nested JSON paths, and cheap metadata strings. Default off so templates-only JSON stays unchanged. Independent of `-r`
   -n, --no-media          Skip media metadata extraction (audio, video, image). Faster processing when metadata is not needed
   -p, --progress          Show progress bars during processing. This is ignored if dev mode is enabled
   -h, --help              Print help
@@ -103,7 +103,7 @@ Share results without leaking home-directory paths:
 zahirscan -i /home/user/project.log -r -o ./shared
 ```
 
-Share results without leaking likely secrets in templates or examples (opt-in; default JSON is unchanged):
+Share results without leaking likely secrets in templates, examples, or nested JSON paths (opt-in; default JSON is unchanged):
 
 ```bash
 zahirscan -i application.log -s -o ./shared

@@ -29,6 +29,7 @@ A **template** is one recurring pattern with placeholders. They are stored in th
 | `pattern` | Structure with bracketed placeholders — e.g. `[POS:n]`, `[HEADER:2]`, `[LIST:12]:type=unordered`, `[WORD:0]` |
 | `count` | Lines, JSON records, or structural elements matching this pattern |
 | `examples` | Sample values per placeholder key (`BTreeMap`, keys sorted; count capped by config) |
+| `nested_paths` | Optional JSON dotted paths (`user.name`, `tags[]`, `orders[].sku`) with example values. Omitted when empty so flat JSON cards stay unchanged |
 
 Output sorts templates by **`count`** descending (most common first).
 
@@ -41,7 +42,7 @@ Empty or whitespace-only `pattern` rows are omitted. Blank lines are counted in 
 | Logs | `[POS:n]`, typed date/time tokens, literals for fixed columns |
 | Plain text / HTML / EPUB body | `[WORD:n]`, `[PREFIX]`, `[SUFFIX]`, shape groups like length + ending punctuation |
 | Markdown | `[HEADER:level]`, `[LIST:n]:type=…`, `[CODE_BLOCK:…]:lang=…`, `[PARAGRAPH:n]:quotes=…` |
-| JSON | Key paths with dynamic value slots; stable keys stay literal in the pattern string |
+| JSON | One-level keys stay literal in `pattern`; nested objects/arrays collapse to `{N keys}` / `[N items]`. Optional `nested_paths` keeps nested keys literal |
 
 ## Mining result & compression
 
@@ -79,7 +80,7 @@ Typical reduction on template-eligible content is **80–95%**. Column-heavy fil
 | **Plain text** | `.txt`, generic text | Sentence n-grams / phrases; shape fallback if no exact match | Yes |
 | **Markdown** | `.md` | Document structure (headers, lists, code blocks) + sentence shapes in paragraphs | Yes |
 | **HTML** | `.html`, `.htm` | Visible body text → same as plain text | Yes |
-| **JSON** | `.json` | Per-value patterns from key/value frequency across records | No |
+| **JSON** | `.json` | One-level key patterns; nested objects/arrays may add `nested_paths` | No |
 | **EPUB** | `.epub` | Spine body text → plain-text pipeline (skipped if DRM/encrypted) | Yes when body parsed |
 
 **Example patterns**
@@ -131,6 +132,6 @@ Use **full** for debugging; use **templates-only** for production, UBLX enhance,
 
 `-r` / `--redact` replaces filesystem paths with `***/filename.ext` in output JSON.
 
-`-s` / `--redact-secrets` is opt-in. When set, likely secrets in template patterns, placeholder examples, and cheap metadata strings are replaced with `[REDACTED]`. Default templates-only JSON stays unchanged. `-r` and `-s` combine independently.
+`-s` / `--redact-secrets` is opt-in. When set, likely secrets in template patterns, placeholder examples, nested JSON paths, and cheap metadata strings are replaced with `[REDACTED]`. Default templates-only JSON stays unchanged. `-r` and `-s` combine independently.
 
 Related: [Writing footprint](/zahirscan/writing-footprint), [Metadata extraction](/zahirscan/metadata/), [CLI](/zahirscan/cli).

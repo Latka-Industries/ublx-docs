@@ -26,4 +26,6 @@ Log and JSON files use structure heuristics — not [column statistics](/zahirsc
 | `max_depth` | Nesting depth |
 | `pretty_printed` | Heuristic from newlines after `{`, `[`, `,` |
 
+JSON [templates](/zahirscan/templates) keep one-level `pattern` strings (`{"user": {2 keys}}`). Nested objects and arrays may add optional `nested_paths` with dotted keys and example values, capped at depth 4. Empty `nested_paths` is omitted.
+
 Related: [Metadata overview](/zahirscan/metadata/), [Template mining](/zahirscan/templates).
