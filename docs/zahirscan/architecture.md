@@ -2,6 +2,10 @@
 
 ZahirScan runs a **two-phase** pipeline with parallel Rayon workers, memory-mapped reads, and bounded resource use on large path lists.
 
+## Input expansion
+
+Directory arguments are expanded before Phase 1: regular files are collected recursively, nested `.zarr` directories are emitted as store roots, and `[filter]` ignore rules skip matching names. `filter_zarr_input_paths` remains a safety net so inner Zarr chunk paths are dropped if they appear.
+
 ## Phase 1
 
 - Format detection and content-type classification
